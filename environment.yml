@@ -1,0 +1,11 @@
+name: acv_project2
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pytorch
+  - torchvision
+  - pip:
+      - -r requirements.txt

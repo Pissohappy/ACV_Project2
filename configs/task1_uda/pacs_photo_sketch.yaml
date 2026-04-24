@@ -1,0 +1,49 @@
+project:
+  name: task1_uda_pacs_photo_sketch
+output_root: outputs/task1_uda
+dataset:
+  name: pacs_photo_sketch
+  source: pacs
+  target: pacs
+  source_path: pacs/photo
+  target_path: pacs/sketch
+  num_classes: 7
+  image_size: 224
+  channels: 3
+  data_root: ./data
+  source_val_ratio: 0.2
+model:
+  type: resnet50
+  pretrained: true
+  freeze_backbone: false
+  freeze_until_layer: layer3
+training:
+  source_epochs: 5
+  self_training_epochs: 5
+  batch_size: 32
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: adam
+  scheduler: cosine
+  num_workers: 4
+pseudo_label:
+  threshold: 0.9
+  min_threshold: 0.5
+  threshold_decay: 0.05
+  update_every: 1
+class_balanced:
+  mode: top_ratio
+  top_ratio: 0.2
+  min_per_class: 5
+confidence_regularization:
+  type: entropy_minimization
+  lambda_entropy: 0.01
+  lambda_conf: 0.01
+  target_confidence: 0.9
+loss:
+  lambda_source: 1.0
+  lambda_target: 1.0
+evaluation:
+  eval_every: 1
+  save_best: true
+seeds: [0, 1, 2]
